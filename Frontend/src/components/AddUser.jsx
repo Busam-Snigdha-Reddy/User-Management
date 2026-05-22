@@ -20,7 +20,7 @@ function AddUser() {
     setLoading(true);
     // make HTTP POST req to create new user
     try {
-      let res = await fetch("https://user-management-app-xl5k.onrender.com/user-api/users", {
+      let res = await fetch("https://user-management-0vxc.onrender.com/user-api/users", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
