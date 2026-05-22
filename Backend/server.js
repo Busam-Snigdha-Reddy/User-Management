@@ -9,10 +9,17 @@ config();
 
 // Create HTTP Server
 const app = exp();
-//add cors
-app.use(cors(
-  // {origin:['http://localhost:5173']}
-))
+// add CORS for frontend origins
+app.use(cors({
+  origin: [
+    'https://user-management-mocha.vercel.app',
+    'http://localhost:5173'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type'],
+  credentials: true,
+}));
+
 // Add body parser middleware
 app.use(exp.json());
 // Forward req to UserAPI if path starts with /user-api
